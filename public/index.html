@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belief Breaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Upload Screen -->
+  <div id="upload-screen" class="screen">
+    <div class="upload-container">
+      <h1>BELIEF BREAKER</h1>
+      <p class="tagline">Your AI conversations reveal what holds you back. Walk through it.</p>
+      <p class="upload-subtitle">Face your limiting beliefs</p>
+      <p class="upload-description">Share your thoughts and let the journey begin</p>
+      <textarea id="chat-input" placeholder="Paste your conversations here...&#10;&#10;The more context you share, the deeper your insight."></textarea>
+      <div class="button-group">
+        <button id="load-local-btn">Load ChatGPT Export</button>
+        <button onclick="document.getElementById('file-input').click()">Upload File</button>
+        <input type="file" id="file-input" accept=".json,.txt" />
+      </div>
+      <button id="analyze-btn">Analyze My Beliefs</button>
+      <div class="divider-text">or</div>
+      <button id="demo-btn" class="demo-button">Quick Demo</button>
+      <div id="load-status"></div>
+    </div>
+  </div>
+
+  <!-- Analyzing Screen -->
+  <div id="analyzing-screen" class="screen hidden">
+    <div class="analyzing-container">
+      <h2>Analyzing</h2>
+      <div class="spinner"></div>
+      <p class="analyzing-text">Reading between the lines...</p>
+    </div>
+  </div>
+
+  <!-- Belief Screen -->
+  <div id="belief-screen" class="screen hidden">
+    <div class="belief-container">
+      <p class="belief-intro" id="belief-intro"></p>
+      <div class="belief-card">
+        <div id="belief-text"></div>
+        <div id="belief-evidence"></div>
+      </div>
+      <div class="belief-buttons">
+        <button id="enter-game-btn">Enter the World</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen hidden">
+    <canvas id="game-canvas"></canvas>
+    <div class="movement-hint">W A S D</div>
+    <div id="dialogue">
+      <div id="chat-history"></div>
+      <div class="dialogue-bubble">
+        <div id="npc-name"></div>
+        <div id="npc-text">...</div>
+      </div>
+      <div class="dialogue-input-group">
+        <input type="text" id="player-input" placeholder="Type your response..." autocomplete="off" />
+        <button id="send-btn">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Screen -->
+  <div id="victory-screen" class="screen hidden">
+    <div class="victory-container">
+      <h1 class="victory-title">BREAKTHROUGH</h1>
+      <p class="victory-subtitle">You saw through it.</p>
+      <div id="victory-belief"></div>
+      <p id="victory-message"></p>
+      <div class="victory-buttons">
+        <button onclick="location.reload()">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

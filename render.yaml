@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: belief-breaker
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: INFINITY_API_KEY
+        sync: false
+      - key: NODE_ENV
+        value: production
